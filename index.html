@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Руслан Фейсханов — Project Manager</title>
+<meta name="description" content="Project Manager с 4+ годами опыта в digital и веб-проектах. Управление командами, клиентский менеджмент, SEO, автоматизация.">
+<link href="https://fonts.cdnfonts.com/css/muller" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #1b2b3a;
+    --gold: #c9a96e;
+    --gold-light: rgba(201,169,110,0.15);
+    --text: #3a3a3a;
+    --muted: #888;
+    --bg: #f5f1eb;
+    --white: #fff;
+    --border: #e8e2d9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Muller', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 18px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    color: var(--white);
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(201,169,110,0.06);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    font-size: 20px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .hero-name {
+    font-size: clamp(48px, 7vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .hero-role {
+    font-size: 28px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 36px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-about {
+    font-size: 22px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 700px;
+    margin-bottom: 40px;
+  }
+
+  .hero-about em {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .contacts-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .contact-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    font-weight: 300;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .contact-chip:hover {
+    background: rgba(201,169,110,0.15);
+    color: var(--gold);
+    border-color: rgba(201,169,110,0.3);
+  }
+
+  .contact-chip svg {
+    width: 18px; height: 18px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding-top: 56px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .section-line {
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 19px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-block {
+    background: var(--white);
+    padding: 28px 32px;
+    border-left: 3px solid var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .exp-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .exp-role {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .exp-period {
+    font-size: 19px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding-top: 3px;
+  }
+
+  .exp-company {
+    font-size: 20px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .exp-duties {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .exp-duties li {
+    font-size: 20px;
+    color: #555;
+    font-weight: 300;
+    line-height: 1.65;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .exp-duties li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+    font-weight: 400;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .project-card {
+    background: var(--white);
+    padding: 20px 22px;
+    border-top: 2px solid var(--gold);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .project-url {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .project-desc {
+    font-size: 18px;
+    color: #666;
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  /* ── COMPETENCIES ── */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .comp-card {
+    background: var(--white);
+    padding: 22px 24px;
+    border-left: 3px solid var(--gold);
+  }
+
+  .comp-title {
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dark);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .comp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .comp-list li {
+    font-size: 19px;
+    color: #555;
+    font-weight: 300;
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .comp-list li::before {
+    content: '·';
+    color: var(--gold);
+    font-size: 22px;
+    line-height: 1.15;
+    flex-shrink: 0;
+  }
+
+  /* ── SKILLS ── */
+  .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    padding: 9px 18px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--text);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--gold);
+    color: var(--dark);
+  }
+
+  .skill-tag.accent {
+    background: var(--gold-light);
+    border-color: rgba(201,169,110,0.4);
+    color: #7a6035;
+  }
+
+  /* ── TOOLS GRID ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .tool-card {
+    background: var(--white);
+    padding: 18px 20px;
+    border-left: 3px solid var(--gold);
+  }
+
+  .tool-label {
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #bbb;
+    font-weight: 700;
+    margin-bottom: 7px;
+  }
+
+  .tool-value {
+    font-size: 19px;
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ── AI ── */
+  .ai-block {
+    background: var(--white);
+    padding: 28px 32px;
+    border-left: 3px solid var(--gold);
+  }
+
+  .ai-note {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--gold-light);
+    border-left: 3px solid var(--gold);
+    font-size: 19px;
+    color: #7a6035;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 28px;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 50px 20px 40px; }
+    .content { padding: 0 20px 60px; }
+    .exp-block { padding: 20px 18px; }
+    .hero-role { font-size: 20px; }
+    .hero-about { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Резюме</div>
+    <h1 class="hero-name">Руслан<br>Фейсханов</h1>
+    <div class="hero-role">Project Manager · Менеджер по работе с клиентами · Digital / Веб-проекты</div>
+    <p class="hero-about">
+      Project Manager с <em>4+ годами опыта</em> в digital и веб-проектах. Вёл одновременно до <em>30 проектов</em>, всего через меня прошло <em>около 100 проектов</em> — сайты, SEO, реклама, техническая поддержка.<br><br>
+      Ключевая сила — <em>перевод между языками</em>: понимаю бизнес-задачу клиента и умею объяснить её команде так, чтобы все знали что делать и зачем. Говорю и с клиентом, и с разработчиком — и тому, и другому понятно.
+    </p>
+    <div class="contacts-row">
+      <a class="contact-chip" href="tel:+79265666938">
+        <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        +7 926 566-69-38
+      </a>
+      <a class="contact-chip" href="mailto:rusyafacer@gmail.com">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        rusyafacer@gmail.com
+      </a>
+      <a class="contact-chip" href="https://t.me/RusyaFace" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M21.2 5.2 2.8 12.3c-.5.2-.5.9 0 1.1l4.6 1.5 1.8 5.6c.2.6 1 .8 1.4.3l2.6-2.6 4.9 3.6c.5.4 1.2.1 1.4-.5l3.2-15.5c.2-.9-.6-1.7-1.5-1.6z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        @RusyaFace
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="content">
+
+  <!-- EXPERIENCE -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-title">Опыт работы</div>
+    </div>
+    <div class="exp-block">
+      <div class="exp-meta">
+        <div class="exp-role">Project Manager / Менеджер по работе с клиентами</div>
+        <div class="exp-period">4+ года</div>
+      </div>
+      <div class="exp-company">Компания по разработке веб-проектов</div>
+      <ul class="exp-duties">
+        <li>Ведение проектов от брифинга до запуска: сайты, SEO, реклама, техническая поддержка</li>
+        <li>Сбор и формализация требований, декомпозиция задач, составление ТЗ для команды</li>
+        <li>Координация разработчиков, дизайнеров и SEO-специалистов, контроль сроков и результата</li>
+        <li>Управление ожиданиями клиентов, работа со сложными ситуациями и претензиями</li>
+        <li>SEO-сопровождение: семантика, метатеги, технические правки, планы работ и отчёты</li>
+        <li>Настройка и ведение рекламных кампаний в Яндекс.Директ, аналитика в Метрике</li>
+        <li>Допродажи, сопровождение на всех этапах, сбор обратной связи и положительных отзывов</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-title">Кейсы и результаты</div>
+    </div>
+    <div class="comp-grid">
+
+      <div class="comp-card">
+        <div class="comp-title">SEO · 15 проектов</div>
+        <ul class="comp-list">
+          <li>Тематика от спортивных товаров до дорогостоящего медицинского оборудования</li>
+          <li>На ряде проектов SEO-доработки дали рост количества заявок в 2 раза и более</li>
+          <li>Рост позиций по целевым запросам на 70–90% после технической и on-page оптимизации</li>
+          <li>Составлял планы работ, вёл отчётность и объяснял результаты клиентам без SEO-подготовки</li>
+        </ul>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Автоматизация рабочих процессов</div>
+        <ul class="comp-list">
+          <li>Автоматизировал создание задач из Telegram напрямую в Яндекс Трекер — убрал ручной ввод</li>
+          <li>Автоматизировал генерацию SEO-отчётов для клиентов через n8n и AI-инструменты</li>
+          <li>Снизил время на рутинную отчётность и постановку задач в несколько раз</li>
+        </ul>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Управление проектами · 4 года</div>
+        <ul class="comp-list">
+          <li>До 30 активных проектов одновременно — разработка, SEO, реклама, тех. поддержка</li>
+          <li>Около 100 проектов за 4 года: e-commerce, B2B, медтехника, строительство, услуги</li>
+          <li>Координировал команды разработчиков, дизайнеров и SEO-специалистов</li>
+          <li>Выполнял планы по допродажам, собирал положительные отзывы от клиентов</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-title">Проекты</div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-url">medteh.ru</div>
+        <div class="project-desc">PM: тех. оптимизация сайта — robots.txt, метатеги, H1, 404, параметры URL. Координация разработчика, контроль этапов</div>
+      </div>
+      <div class="project-card">
+        <div class="project-url">nbiservice.ru</div>
+        <div class="project-desc">PM + SEO: оптимизация страниц B2B-продуктов, Title / Description, контент под поисковые запросы</div>
+      </div>
+      <div class="project-card">
+        <div class="project-url">les-massiv.ru</div>
+        <div class="project-desc">PM: создание категорий и товаров, перекомпоновка структуры сайта, постановка задач разработчику</div>
+      </div>
+      <div class="project-card">
+        <div class="project-url">janett.su</div>
+        <div class="project-desc">PM: ведение проекта под ключ — дизайн, структура, карточки товара, SEO, контроль разработки</div>
+      </div>
+      <div class="project-card">
+        <div class="project-url">russkayaskazka.com</div>
+        <div class="project-desc">PM: пересборка структуры категорий, дизайн страниц, новые разделы, оптимизация карточек товара</div>
+      </div>
+      <div class="project-card">
+        <div class="project-url">evaline-list.ru · vzmkkontur.ru</div>
+        <div class="project-desc">SEO-анализ, конкурентный аудит, предложения по улучшению конверсии и структуры сайта</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETENCIES -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-title">Ключевые компетенции</div>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-title">Управление проектами</div>
+        <ul class="comp-list">
+          <li>Декомпозиция задач, составление ТЗ, планов работ и дорожных карт</li>
+          <li>Координация разработчиков, дизайнеров, SEO и подрядчиков</li>
+          <li>Контроль сроков, качества и соответствия договорённостям</li>
+          <li>Управление изменениями и приоритизация при меняющихся вводных</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <div class="comp-title">Работа с клиентами</div>
+        <ul class="comp-list">
+          <li>Выявление реальных потребностей, управление ожиданиями</li>
+          <li>Установочные созвоны: фиксация целей, KPI и регламентов работы</li>
+          <li>Работа со сложными ситуациями, претензиями, конфликтными запросами</li>
+          <li>Допродажи, сопровождение клиента, сбор отзывов</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <div class="comp-title">Веб и digital</div>
+        <ul class="comp-list">
+          <li>SEO on-page: семантика, метатеги, структура, технические правки</li>
+          <li>Яндекс.Директ и Метрика: настройка, аналитика, отчёты</li>
+          <li>CMS: Laravel Nova, Diafan, OpenCart, Tilda, Creatium</li>
+          <li>HTML / CSS — правки без привлечения разработчика</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-title">Навыки и инструменты</div>
+    </div>
+    <div class="skills-wrap">
+      <span class="skill-tag accent">Project Management</span>
+      <span class="skill-tag accent">Client Management</span>
+      <span class="skill-tag accent">Requirements</span>
+      <span class="skill-tag">Notion</span>
+      <span class="skill-tag">Yandex Tracker</span>
+      <span class="skill-tag">Figma</span>
+      <span class="skill-tag">Google Таблицы</span>
+      <span class="skill-tag">CRM</span>
+      <span class="skill-tag">Marquiz</span>
+      <span class="skill-tag">SEO</span>
+      <span class="skill-tag">Яндекс.Директ</span>
+      <span class="skill-tag">Яндекс.Метрика</span>
+      <span class="skill-tag">HTML / CSS</span>
+      <span class="skill-tag">Git</span>
+      <span class="skill-tag">Laravel / Docker</span>
+      <span class="skill-tag">WordPress</span>
+      <span class="skill-tag">Tilda</span>
+      <span class="skill-tag">n8n</span>
+      <span class="skill-tag">Telegram-боты</span>
+      <span class="skill-tag">Obsidian</span>
+      <span class="skill-tag">AI-инструменты</span>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <div class="section-title">AI-инструменты в работе</div>
+    </div>
+    <div class="ai-block">
+      <ul class="exp-duties">
+        <li>Автоматизация рутинных процессов: n8n, Telegram-боты, Obsidian-интеграции</li>
+        <li>Подготовка аналитики, структурирование данных, перевод отчётов на понятный язык</li>
+        <li>Генерация и улучшение текстов: ТЗ, коммерческие предложения, деловая переписка</li>
+        <li>Анализ гипотез, поиск слабых мест в проектах и нестандартных решений</li>
+      </ul>
+      <div class="ai-note">
+        Использую нейросети как инструмент усиления управленческих и аналитических процессов, а не как замену экспертной оценке.
+      </div>
+    </div>
+  </section>
+
+
+</div>
+
+<footer>
+  Руслан Фейсханов · Project Manager · 2025
+</footer>
+
+</body>
+</html>
